@@ -1,0 +1,30 @@
+.terminal {
+  height: 60vh;
+  padding: 8px;
+  border-radius: 14px;
+  background: #0d0f14;
+  overflow: hidden;
+}
+
+.extra-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.extra-keys button {
+  flex: 1 0 auto;
+  min-width: 44px;
+  padding: 10px 8px;
+  border: none;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.extra-keys button:disabled { opacity: 0.5; }
+.extra-keys .reconnect { background: var(--accent); color: #fff; }

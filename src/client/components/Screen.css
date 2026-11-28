@@ -1,0 +1,46 @@
+.screen-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.screen-actions .primary {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.screen-actions .primary:disabled { opacity: 0.6; }
+
+.live-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.live-toggle input { accent-color: var(--accent); width: 18px; height: 18px; }
+
+.screen figure { margin: 16px 0 0; }
+
+.screen img {
+  display: block;
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+}
+
+.screen figcaption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.screen figcaption a { color: var(--accent); }

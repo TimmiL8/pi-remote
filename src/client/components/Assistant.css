@@ -1,0 +1,163 @@
+.assistant {
+  /* Room for the message box, which sits just above the tab bar. */
+  padding-bottom: 76px;
+}
+
+.brains {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.brains button {
+  flex: 1;
+  padding: 8px;
+  border: none;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.brains button.active { background: var(--accent); color: #fff; }
+.brain-hint { margin: 8px 4px 16px; color: var(--muted); font-size: 0.8rem; }
+.bubble.reply .brain-tag { margin-top: 6px; color: var(--muted); font-size: 0.75rem; }
+.bubble.reply .reply-text { white-space: pre-wrap; }
+.bubble.reply .reply-text code { font-size: 0.85em; overflow-wrap: anywhere; }
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.example {
+  padding: 14px 16px;
+  border: none;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+}
+
+.example:active { transform: scale(0.98); }
+
+.turns {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.turn {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bubble {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.bubble.user {
+  align-self: flex-end;
+  max-width: 85%;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+  white-space: pre-wrap;
+}
+
+.bubble.reply {
+  align-self: flex-start;
+  max-width: 92%;
+  background: var(--card);
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.bubble.reply p { margin: 0; }
+.bubble.reply .status { color: var(--muted); }
+.bubble.reply .steps + p { margin-top: 10px; }
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.steps li {
+  display: flex;
+  gap: 8px;
+}
+
+.steps small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.steps li.fail small { color: var(--fail); }
+.step-icon { flex: none; }
+.clear { align-self: center; font-size: 0.85rem; }
+
+.composer {
+  position: fixed;
+  left: 0;
+  right: 0;
+  /* Just above the tab bar. */
+  bottom: calc(62px + env(safe-area-inset-bottom));
+  z-index: 9;
+  display: flex;
+  gap: 8px;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 8px 16px;
+  background: var(--bg);
+}
+
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  max-height: 120px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--muted) 30%, transparent);
+  border-radius: 22px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  /* 16px keeps iOS from zooming in when the box is tapped. */
+  font-size: 16px;
+  resize: none;
+  field-sizing: content;
+}
+
+.composer button {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.composer button:disabled { opacity: 0.5; }

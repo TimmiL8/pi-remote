@@ -1,0 +1,532 @@
+/* ---- Hub ---- */
+
+:root {
+  /* Data line color (validated ≥3:1 on the card in both themes). */
+  --data: #2a78d6;
+  /* Status colors: always shown together with a word or icon. */
+  --status-warn: #fab219;
+  --status-hot: #d03b3b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root { --data: #3987e5; }
+}
+
+.section-title {
+  margin: 26px 0 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hub > .section-title:first-child { margin-top: 0; }
+
+.games-card { width: 100%; }
+.chevron { font-size: 1.4rem; color: var(--muted); padding: 0 4px; }
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.task-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 14px;
+  border: none;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+}
+
+.task-tile:active { transform: scale(0.97); }
+.task-tile strong { margin-top: 4px; }
+
+.task-tile .muted {
+  font-size: 0.78rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.job-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.job-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.job-icon { font-size: 1.3rem; }
+
+.job-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.job-text > strong,
+.job-text > .muted { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---- Progress ---- */
+
+.progress-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--job, var(--data)) 18%, var(--bg));
+  overflow: hidden;
+}
+
+.progress-track > div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--job, var(--data));
+  transition: width 0.6s ease;
+}
+
+.progress-track .indeterminate {
+  position: absolute;
+  width: 35%;
+  animation: slide 1.3s ease-in-out infinite;
+}
+
+@keyframes slide {
+  from { left: -35%; }
+  to { left: 100%; }
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.progress-text span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.progress-text strong { color: var(--text); }
+
+.job-row .progress-text { margin-top: 4px; }
+.job-title { overflow-wrap: anywhere; font-size: 1.15rem !important; }
+.btn.full { width: 100%; margin-top: 14px; }
+.btn.small { padding: 8px 12px; font-size: 0.85rem; }
+.link-button { display: block; margin-top: 14px; text-align: center; text-decoration: none; box-sizing: border-box; }
+.remove { display: block; margin: 18px auto 0; }
+.info-banner { background: color-mix(in srgb, var(--data) 12%, transparent); color: var(--text); }
+
+/* ---- Tool pages ---- */
+
+.tool-title { margin: 0 0 16px; font-size: 1.4rem; }
+
+/* ---- Games ---- */
+
+.search { margin-bottom: 14px; }
+
+.now-playing-game {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.now-playing-game .muted { grid-column: 2; }
+.now-playing-game .btn { grid-column: 1 / -1; margin-top: 6px; }
+
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 10px;
+}
+
+@media (min-width: 480px) {
+  .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.game:disabled { opacity: 0.7; }
+
+.game-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--card), color-mix(in srgb, var(--muted) 30%, var(--card)));
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+  transition: transform 0.12s;
+}
+
+.game:active .game-cover { transform: scale(0.96); }
+.game.playing .game-cover { outline: 3px solid var(--ok); outline-offset: 2px; }
+
+.game-cover img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--muted);
+}
+
+.store-badge,
+.launching {
+  position: absolute;
+  z-index: 2;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.store-badge {
+  top: 6px;
+  right: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgb(0 0 0 / 0.65);
+}
+
+.launching {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 0.55);
+  font-size: 0.8rem;
+}
+
+.game-name {
+  overflow: hidden;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.game-played { font-size: 0.7rem !important; }
+
+/* ---- Hardware ---- */
+
+.hw-card {
+  margin-bottom: 12px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.hw-card header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.hw-kind { font-weight: 700; }
+.hw-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+.hw-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.hw-big { font-size: 2rem; font-weight: 700; line-height: 1; }
+
+.temp { font-weight: 700; white-space: nowrap; }
+.temp small { font-weight: 600; }
+.temp-warn { color: color-mix(in srgb, var(--status-warn) 70%, var(--text)); }
+.temp-hot { color: var(--status-hot); }
+
+.meter {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--data) 16%, var(--bg));
+  overflow: hidden;
+}
+
+.meter > div {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--data);
+  transition: width 0.6s ease;
+}
+
+.meter-warn > div { background: var(--status-warn); }
+.meter-hot > div { background: var(--status-hot); }
+
+.sparkline {
+  position: relative;
+  height: 44px;
+  margin-top: 12px;
+  touch-action: pan-y;
+}
+
+.sparkline svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.spark-line { fill: none; stroke: var(--data); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.spark-base { stroke: color-mix(in srgb, var(--muted) 30%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.spark-cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 2 2; vector-effect: non-scaling-stroke; }
+
+.spark-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--data);
+  box-shadow: 0 0 0 2px var(--card);
+  pointer-events: none;
+}
+
+.spark-tip {
+  position: absolute;
+  top: -26px;
+  right: 0;
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--card);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hw-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 0;
+}
+
+.hw-stats > div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hw-stats dt { font-size: 0.75rem; color: var(--muted); }
+.hw-stats dd { margin: 0; font-weight: 600; }
+.hw-note { margin: 10px 0 0; font-size: 0.8rem !important; line-height: 1.4; }
+
+.top-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.top-table th { padding: 0 0 6px; color: var(--muted); font-weight: 600; text-align: left; }
+.top-table td { padding: 6px 0; border-top: 1px solid color-mix(in srgb, var(--muted) 15%, transparent); }
+.top-table th:not(:first-child),
+.top-table td:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.top-table td:first-child { max-width: 0; width: 55%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+/* ---- Network ---- */
+
+.network-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.device-list { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.device {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 14px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.device-icon { font-size: 1.6rem; }
+.device-icon.offline { filter: grayscale(1); opacity: 0.5; }
+.device-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.device-text > * { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.device-seen { font-size: 0.78rem !important; white-space: nowrap; }
+.online-text { display: inline-flex; align-items: center; color: var(--ok); font-weight: 600; }
+
+.new-badge {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.65rem;
+  vertical-align: middle;
+}
+
+/* ---- Files ---- */
+
+.file-browser { display: flex; flex-direction: column; gap: 10px; }
+
+.places {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin: 0 -16px;
+  padding: 0 16px 2px;
+  scrollbar-width: none;
+}
+
+.places button {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.places button.active { background: var(--accent); color: #fff; }
+
+.crumbs { font-size: 0.85rem; overflow-wrap: anywhere; }
+
+.crumbs button {
+  padding: 2px;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.upload-here {
+  padding: 12px;
+  border: 1.5px dashed color-mix(in srgb, var(--muted) 50%, transparent);
+  border-radius: 14px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+.file-list li + li { border-top: 1px solid color-mix(in srgb, var(--muted) 12%, transparent); }
+
+.file-list button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.file-list button.selected { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.file-icon { font-size: 1.25rem; }
+.file-icon.big { font-size: 2.2rem; }
+/* Two lines, so similar names (Replay_2025-08-23_05-14…, Replay_2025-08-23_05-17…) stay tellable apart. */
+.file-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.file-meta { font-size: 0.75rem !important; white-space: nowrap; }
+.file-empty { padding: 14px; text-align: center; }
+
+.field-file .chosen { margin: 0 0 10px; }
+.field-file .file-list { max-height: 45dvh; overflow-y: auto; }
+
+.file-actions {
+  gap: 10px;
+  padding: 20px 18px calc(18px + env(safe-area-inset-bottom));
+}
+
+.file-actions .link-button,
+.file-actions .btn { margin: 0; }
+
+.file-actions-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.file-actions-head > div { display: flex; flex-direction: column; min-width: 0; }
+.file-actions-head strong { overflow-wrap: anywhere; }

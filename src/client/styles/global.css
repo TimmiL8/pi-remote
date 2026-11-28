@@ -1,0 +1,42 @@
+/* Colors, fonts and page layout shared by every screen. */
+
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #15171c;
+  --muted: #6b7180;
+  --accent: #e8475f;
+  --ok: #1f9d55;
+  --fail: #d64545;
+  color-scheme: light dark;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --card: #1c1f26;
+    --text: #eef0f4;
+    --muted: #9aa1b0;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  max-width: 560px;
+  margin: 0 auto;
+  /* Room at the bottom for the tab bar. */
+  padding: calc(24px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
+}
+
+h1 { margin: 0; font-size: 1.8rem; }
+.subtitle { margin: 4px 0 24px; color: var(--muted); }
+.error { color: var(--fail); }

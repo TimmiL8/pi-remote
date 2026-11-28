@@ -1,0 +1,17 @@
+# Lets the Pi reach Ollama on the PC (the Assistant's "PC brain") at 127.0.0.1:11436.
+# Ollama on the PC only listens on localhost, so this SSH tunnel is the only way in.
+# While the PC is off, ssh fails and systemd retries every 10 seconds.
+# Install: sudo cp scripts/pc-ollama-tunnel.service /etc/systemd/system/ && sudo systemctl enable --now pc-ollama-tunnel
+[Unit]
+Description=SSH tunnel to the PC's Ollama (pi-remote assistant)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=tima
+ExecStart=/usr/bin/ssh -N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ConnectTimeout=5 -o ServerAliveInterval=15 -o ServerAliveCountMax=3 -L 127.0.0.1:11436:127.0.0.1:11434 tima@192.168.1.55
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

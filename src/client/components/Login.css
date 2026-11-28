@@ -1,0 +1,33 @@
+.login {
+  padding-top: 20vh;
+  text-align: center;
+}
+
+.login form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.login input,
+.login button {
+  padding: 14px;
+  border-radius: 12px;
+  font: inherit;
+}
+
+.login input {
+  border: 1px solid var(--muted);
+  background: var(--card);
+  color: var(--text);
+}
+
+.login button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.login button:disabled { opacity: 0.6; }

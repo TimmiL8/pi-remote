@@ -1,0 +1,113 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 12px;
+  border: none;
+  border-radius: 18px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+  transition: transform 0.08s, opacity 0.2s;
+}
+
+.shortcut { position: relative; }
+.shortcut:active { transform: scale(0.96); }
+.shortcut.dimmed { opacity: 0.35; }
+
+.shortcut.new {
+  background: none;
+  border: 2px dashed color-mix(in srgb, var(--muted) 40%, transparent);
+  box-shadow: none;
+  color: var(--muted);
+}
+
+.edit-badge {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 0.9rem;
+}
+
+.edit-toggle { display: block; margin: 14px auto 0; }
+
+/* ---- Shortcut editor (uses the bottom sheet from Processes.css) ---- */
+
+.shortcut-editor { display: flex; flex-direction: column; gap: 12px; }
+.name-row { display: flex; gap: 8px; }
+.name-row .icon-input { flex: none; width: 58px; text-align: center; font-size: 1.4rem; padding: 8px; }
+.editor-label { font-weight: 600; margin-top: 4px; }
+.shortcut-editor textarea { resize: vertical; font-size: 16px; }
+.shortcut-editor .btn.full { margin-top: 0; }
+.editor-note { margin: 0; color: var(--muted); font-size: 0.85rem; }
+
+.editor-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.editor-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  font-size: 0.9rem;
+  counter-increment: step;
+}
+
+.editor-steps li::before {
+  content: counter(step);
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 18%, var(--card));
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 22px;
+  text-align: center;
+}
+
+.editor-steps li > span:first-of-type { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.step-actions { display: flex; gap: 4px; flex: none; }
+.step-actions .link { padding: 4px 6px; font-size: 1rem; }
+.step-actions .link:disabled { opacity: 0.3; }
+.editor-check { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; }
+.shortcut:disabled { opacity: 0.6; }
+.icon { font-size: 2rem; }
+.label { font-weight: 600; }
+
+.result {
+  margin-top: 20px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--card);
+  border-left: 4px solid var(--ok);
+}
+
+.result.fail { border-left-color: var(--fail); }
+
+.result pre {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
